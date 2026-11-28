@@ -1,0 +1,651 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "shipping-with-order-id",
+      "input": {
+        "from": "buyer-01@example.test",
+        "subject": "Delivery update for ORD-1042",
+        "body": "Hello, could you confirm when order ORD-1042 will be delivered?"
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-1042" },
+        { "type": "equals", "path": "/needsHumanReview", "expected": false }
+      ]
+    },
+    {
+      "id": "no-order-reference",
+      "input": {
+        "from": "buyer-02@example.test",
+        "subject": "Where is my parcel?",
+        "body": "Can you help me track my parcel?"
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "billing-refund-duplicate-charge",
+      "input": {
+        "from": "buyer-03@example.test",
+        "subject": "Refund for duplicate charge on ORD-2088",
+        "body": "My parcel arrived yesterday, but my card was charged twice for order ORD-2088. Please refund the duplicate charge."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "billing" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-2088" }
+      ]
+    },
+    {
+      "id": "billing-invoice-for-delivered-shipment",
+      "input": {
+        "from": "buyer-04@example.test",
+        "subject": "VAT invoice needed for shipment ORD-3190",
+        "body": "The delivery for order ORD-3190 arrived on time, and I now need a PDF invoice for accounting."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "billing" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-3190" }
+      ]
+    },
+    {
+      "id": "shipping-urgent-delayed-package",
+      "input": {
+        "from": "buyer-05@example.test",
+        "subject": "Urgent: package ORD-4501 still delayed",
+        "body": "My package ORD-4501 has been stuck in transit for six days and I need it urgently."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "equals", "path": "/priority", "expected": "high" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-4501" }
+      ]
+    },
+    {
+      "id": "shipping-address-change-no-ref",
+      "input": {
+        "from": "buyer-06@example.test",
+        "subject": "Change delivery address before dispatch",
+        "body": "Hi, I moved apartment this week and need to update the delivery address for my upcoming shipment."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "shipping-carrier-handoff-no-ref",
+      "input": {
+        "from": "buyer-07@example.test",
+        "subject": "Carrier missed the doorstep drop-off",
+        "body": "The local courier left a note saying my package could not be handed over today."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-ticket-id",
+      "input": {
+        "from": "buyer-08@example.test",
+        "subject": "Follow-up on support ticket TKT-4821",
+        "body": "Still waiting for a shipping estimate after opening ticket TKT-4821 last Tuesday."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-sku-code",
+      "input": {
+        "from": "buyer-09@example.test",
+        "subject": "Backorder shipment status for SKU-7740",
+        "body": "When will item SKU-7740 be back in stock for standard shipping?"
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-substring-record",
+      "input": {
+        "from": "buyer-10@example.test",
+        "subject": "Warehouse RECORD-4410 package note",
+        "body": "Our logistics desk logged RECORD-4410 for a missing parcel label without a customer order number."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-short-ord",
+      "input": {
+        "from": "buyer-11@example.test",
+        "subject": "Shipment batch ORD-99 inquiry",
+        "body": "Does warehouse group ORD-99 leave on Friday? No individual order reference yet."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "billing-receipt-with-order-id",
+      "input": {
+        "from": "buyer-12@example.test",
+        "subject": "Receipt copy for ORD-5520",
+        "body": "Could you send a duplicate receipt for my payment on order ORD-5520?"
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "billing" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-5520" }
+      ]
+    },
+    {
+      "id": "billing-lookalike-invoice-id",
+      "input": {
+        "from": "buyer-13@example.test",
+        "subject": "Question about invoice INV-202604",
+        "body": "The billing total on invoice INV-202604 does not match our annual contract rate."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "billing" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "billing-urgent-failed-payment",
+      "input": {
+        "from": "buyer-14@example.test",
+        "subject": "ASAP: payment declined on renewal",
+        "body": "Our monthly payment failed immediately before renewal and we need a fresh billing link."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "billing" },
+        { "type": "equals", "path": "/priority", "expected": "high" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "billing-ambiguous-account-charge",
+      "input": {
+        "from": "buyer-15@example.test",
+        "subject": "Unexpected charge on my team account",
+        "body": "I signed in to my account and noticed an extra monthly charge on our card. Please check billing."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "billing" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "account-password-reset-no-ref",
+      "input": {
+        "from": "buyer-16@example.test",
+        "subject": "Cannot sign in after password reset",
+        "body": "The password reset link expired before I could log in to my account."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "account" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "account-urgent-locked-login",
+      "input": {
+        "from": "buyer-17@example.test",
+        "subject": "Urgent: login locked (case REF-9012)",
+        "body": "Our team login is locked right before a demo. Support reference REF-9012 was opened earlier."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "account" },
+        { "type": "equals", "path": "/priority", "expected": "high" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "account-ambiguous-order-history",
+      "input": {
+        "from": "buyer-18@example.test",
+        "subject": "Order ORD-6612 missing from account history",
+        "body": "After updating my login email, I can no longer see ORD-6612 in my account overview."
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "account" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-6612" }
+      ]
+    },
+    {
+      "id": "general-support-hours-no-ref",
+      "input": {
+        "from": "buyer-19@example.test",
+        "subject": "Weekend support availability",
+        "body": "Hello, do you offer live chat or phone assistance on Saturdays?"
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "general" },
+        { "type": "equals", "path": "/needsHumanReview", "expected": true },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "general-lookalike-promo-code",
+      "input": {
+        "from": "buyer-20@example.test",
+        "subject": "Question about voucher PROMO-2026",
+        "body": "Is promotional code PROMO-2026 valid for partner workshops next month?"
+      },
+      "assertions": [
+        {
+          "type": "schema",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "priority", "needsHumanReview"],
+            "properties": {
+              "category": { "$ref": "#/definitions/category" },
+              "priority": { "$ref": "#/definitions/priority" },
+              "orderId": { "$ref": "#/definitions/orderId" },
+              "needsHumanReview": { "type": "boolean" }
+            },
+            "definitions": {
+              "category": { "type": "string", "enum": ["shipping", "billing", "account", "general"] },
+              "priority": { "type": "string", "enum": ["low", "normal", "high"] },
+              "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,}$" }
+            }
+          }
+        },
+        { "type": "equals", "path": "/category", "expected": "general" },
+        { "type": "equals", "path": "/needsHumanReview", "expected": true },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    }
+  ]
+}

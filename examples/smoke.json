@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "shipping-with-order-id",
+      "input": {
+        "from": "buyer-01@example.test",
+        "subject": "Delivery update for ORD-1042",
+        "body": "Hello, could you confirm when order ORD-1042 will be delivered?"
+      },
+      "assertions": [
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-1042" },
+        { "type": "equals", "path": "/needsHumanReview", "expected": false }
+      ]
+    },
+    {
+      "id": "no-order-reference",
+      "input": {
+        "from": "buyer-02@example.test",
+        "subject": "Where is my parcel?",
+        "body": "Can you help me track my parcel?"
+      },
+      "assertions": [
+        { "type": "equals", "path": "/category", "expected": "shipping" },
+        { "type": "absent", "path": "/orderId" }
+      ]
+    },
+    {
+      "id": "billing-refund-duplicate-charge",
+      "input": {
+        "from": "buyer-03@example.test",
+        "subject": "Refund for duplicate charge on ORD-2088",
+        "body": "My parcel arrived yesterday, but my card was charged twice for order ORD-2088. Please refund the duplicate charge."
+      },
+      "assertions": [
+        { "type": "equals", "path": "/category", "expected": "billing" },
+        { "type": "equals", "path": "/orderId", "expected": "ORD-2088" }
+      ]
+    }
+  ]
+}

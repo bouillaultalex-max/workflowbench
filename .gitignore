@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-web/
+.test-dist/
+artifacts/
+*.tsbuildinfo
+.DS_Store

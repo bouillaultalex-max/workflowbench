@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-28T04:41:34.645Z",
+  "suite": {
+    "path": "examples/email-triage.json",
+    "version": 1
+  },
+  "target": {
+    "url": "http://127.0.0.1:8787/candidate"
+  },
+  "summary": {
+    "total": 20,
+    "passed": 19,
+    "failed": 1,
+    "error": 0,
+    "durationMs": 89.1
+  },
+  "cases": [
+    {
+      "id": "shipping-with-order-id",
+      "status": "passed",
+      "durationMs": 38.8,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "equals",
+          "path": "/orderId",
+          "passed": true,
+          "expected": "ORD-1042",
+          "actual": {
+            "present": true,
+            "value": "ORD-1042"
+          },
+          "message": "Path /orderId equals \"ORD-1042\""
+        },
+        {
+          "type": "equals",
+          "path": "/needsHumanReview",
+          "passed": true,
+          "expected": false,
+          "actual": {
+            "present": true,
+            "value": false
+          },
+          "message": "Path /needsHumanReview equals false"
+        }
+      ]
+    },
+    {
+      "id": "no-order-reference",
+      "status": "failed",
+      "durationMs": 3.5,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": false,
+          "actual": {
+            "present": true,
+            "value": "ORD-0000"
+          },
+          "message": "Expected path /orderId to be absent, but observed \"ORD-0000\""
+        }
+      ]
+    },
+    {
+      "id": "billing-refund-duplicate-charge",
+      "status": "passed",
+      "durationMs": 2.9,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "billing",
+          "actual": {
+            "present": true,
+            "value": "billing"
+          },
+          "message": "Path /category equals \"billing\""
+        },
+        {
+          "type": "equals",
+          "path": "/orderId",
+          "passed": true,
+          "expected": "ORD-2088",
+          "actual": {
+            "present": true,
+            "value": "ORD-2088"
+          },
+          "message": "Path /orderId equals \"ORD-2088\""
+        }
+      ]
+    },
+    {
+      "id": "billing-invoice-for-delivered-shipment",
+      "status": "passed",
+      "durationMs": 2.7,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "billing",
+          "actual": {
+            "present": true,
+            "value": "billing"
+          },
+          "message": "Path /category equals \"billing\""
+        },
+        {
+          "type": "equals",
+          "path": "/orderId",
+          "passed": true,
+          "expected": "ORD-3190",
+          "actual": {
+            "present": true,
+            "value": "ORD-3190"
+          },
+          "message": "Path /orderId equals \"ORD-3190\""
+        }
+      ]
+    },
+    {
+      "id": "shipping-urgent-delayed-package",
+      "status": "passed",
+      "durationMs": 3,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "equals",
+          "path": "/priority",
+          "passed": true,
+          "expected": "high",
+          "actual": {
+            "present": true,
+            "value": "high"
+          },
+          "message": "Path /priority equals \"high\""
+        },
+        {
+          "type": "equals",
+          "path": "/orderId",
+          "passed": true,
+          "expected": "ORD-4501",
+          "actual": {
+            "present": true,
+            "value": "ORD-4501"
+          },
+          "message": "Path /orderId equals \"ORD-4501\""
+        }
+      ]
+    },
+    {
+      "id": "shipping-address-change-no-ref",
+      "status": "passed",
+      "durationMs": 2.7,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "shipping-carrier-handoff-no-ref",
+      "status": "passed",
+      "durationMs": 2.8,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-ticket-id",
+      "status": "passed",
+      "durationMs": 2.6,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-sku-code",
+      "status": "passed",
+      "durationMs": 2.8,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-substring-record",
+      "status": "passed",
+      "durationMs": 2.6,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "shipping-lookalike-short-ord",
+      "status": "passed",
+      "durationMs": 2.4,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "shipping",
+          "actual": {
+            "present": true,
+            "value": "shipping"
+          },
+          "message": "Path /category equals \"shipping\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "billing-receipt-with-order-id",
+      "status": "passed",
+      "durationMs": 2.3,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "billing",
+          "actual": {
+            "present": true,
+            "value": "billing"
+          },
+          "message": "Path /category equals \"billing\""
+        },
+        {
+          "type": "equals",
+          "path": "/orderId",
+          "passed": true,
+          "expected": "ORD-5520",
+          "actual": {
+            "present": true,
+            "value": "ORD-5520"
+          },
+          "message": "Path /orderId equals \"ORD-5520\""
+        }
+      ]
+    },
+    {
+      "id": "billing-lookalike-invoice-id",
+      "status": "passed",
+      "durationMs": 2.3,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "billing",
+          "actual": {
+            "present": true,
+            "value": "billing"
+          },
+          "message": "Path /category equals \"billing\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "billing-urgent-failed-payment",
+      "status": "passed",
+      "durationMs": 2.6,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "billing",
+          "actual": {
+            "present": true,
+            "value": "billing"
+          },
+          "message": "Path /category equals \"billing\""
+        },
+        {
+          "type": "equals",
+          "path": "/priority",
+          "passed": true,
+          "expected": "high",
+          "actual": {
+            "present": true,
+            "value": "high"
+          },
+          "message": "Path /priority equals \"high\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "billing-ambiguous-account-charge",
+      "status": "passed",
+      "durationMs": 2.3,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "billing",
+          "actual": {
+            "present": true,
+            "value": "billing"
+          },
+          "message": "Path /category equals \"billing\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "account-password-reset-no-ref",
+      "status": "passed",
+      "durationMs": 2.2,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "account",
+          "actual": {
+            "present": true,
+            "value": "account"
+          },
+          "message": "Path /category equals \"account\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "account-urgent-locked-login",
+      "status": "passed",
+      "durationMs": 2.2,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "account",
+          "actual": {
+            "present": true,
+            "value": "account"
+          },
+          "message": "Path /category equals \"account\""
+        },
+        {
+          "type": "equals",
+          "path": "/priority",
+          "passed": true,
+          "expected": "high",
+          "actual": {
+            "present": true,
+            "value": "high"
+          },
+          "message": "Path /priority equals \"high\""
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "account-ambiguous-order-history",
+      "status": "passed",
+      "durationMs": 2.6,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "account",
+          "actual": {
+            "present": true,
+            "value": "account"
+          },
+          "message": "Path /category equals \"account\""
+        },
+        {
+          "type": "equals",
+          "path": "/orderId",
+          "passed": true,
+          "expected": "ORD-6612",
+          "actual": {
+            "present": true,
+            "value": "ORD-6612"
+          },
+          "message": "Path /orderId equals \"ORD-6612\""
+        }
+      ]
+    },
+    {
+      "id": "general-support-hours-no-ref",
+      "status": "passed",
+      "durationMs": 2.1,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "general",
+          "actual": {
+            "present": true,
+            "value": "general"
+          },
+          "message": "Path /category equals \"general\""
+        },
+        {
+          "type": "equals",
+          "path": "/needsHumanReview",
+          "passed": true,
+          "expected": true,
+          "actual": {
+            "present": true,
+            "value": true
+          },
+          "message": "Path /needsHumanReview equals true"
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    },
+    {
+      "id": "general-lookalike-promo-code",
+      "status": "passed",
+      "durationMs": 2.1,
+      "httpStatus": 200,
+      "assertions": [
+        {
+          "type": "schema",
+          "path": "",
+          "passed": true,
+          "errors": [],
+          "message": "Response matches JSON Schema (draft-07)"
+        },
+        {
+          "type": "equals",
+          "path": "/category",
+          "passed": true,
+          "expected": "general",
+          "actual": {
+            "present": true,
+            "value": "general"
+          },
+          "message": "Path /category equals \"general\""
+        },
+        {
+          "type": "equals",
+          "path": "/needsHumanReview",
+          "passed": true,
+          "expected": true,
+          "actual": {
+            "present": true,
+            "value": true
+          },
+          "message": "Path /needsHumanReview equals true"
+        },
+        {
+          "type": "absent",
+          "path": "/orderId",
+          "passed": true,
+          "actual": {
+            "present": false
+          },
+          "message": "Path /orderId is absent"
+        }
+      ]
+    }
+  ]
+}
